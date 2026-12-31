@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK BioInfo Hub by Maaz | Open-Source Bioinformatics Community & BLAST Tool</title>
+  
+  <!-- SEO Meta Tags for Google Search Console & GitHub Pages -->
+  <meta name="description" content="MK BioInfo Hub by Maaz (MK) is an open-source bioinformatics platform for students and researchers to share genomics, proteomics, Python/R, and ML projects, run quick BLAST checks, and collaborate." />
+  <meta name="keywords" content="MK BioInfo Hub, Maaz, Bioinformatics, Genomics, Proteomics, BLAST Tool, Python, R, Machine Learning, Open Source Science" />
+  <meta name="author" content="Maaz (MK)" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="MK BioInfo Hub by Maaz" />
+  <meta property="og:description" content="Share bioinformatics projects, images, videos, and PDFs. Run quick DNA/Protein BLAST checks and join an open-source science community." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Add your Google Search Console verification tag below when ready: -->
+  <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
+
+  <!-- Google Fonts: Fredoka (playful scientific headings) & Inter (clean readable body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            tealhub: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+            },
+            coralhub: {
+              100: '#ffedd5',
+              400: '#fb7185',
+              500: '#f97316',
+              600: '#ea580c',
+            },
+            sunhub: {
+              100: '#fef9c3',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+            },
+            lavenderhub: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #f5f3ff 0%, #f0fdfa 45%, #fff7ed 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Playful Cartoonish Pop Shadow */
+    .pop-card {
+      border: 2px solid #0f766e1a;
+      box-shadow: 0 8px 0 0 rgba(15, 118, 110, 0.08), 0 12px 24px -8px rgba(15, 118, 110, 0.12);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .pop-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 11px 0 0 rgba(15, 118, 110, 0.1), 0 18px 30px -10px rgba(15, 118, 110, 0.18);
+    }
+
+    .pop-btn {
+      box-shadow: 0 4px 0 0 rgba(15, 23, 42, 0.15);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pop-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 0 rgba(15, 23, 42, 0.15);
+    }
+    .pop-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 rgba(15, 23, 42, 0.15);
+    }
+
+    /* Floating Scientific Background Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(16px) rotate(-10deg); }
+    }
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    .animate-float-reverse { animation: floatReverse 7.5s ease-in-out infinite; }
+    .animate-pulse-badge { animation: pulseBadge 3s ease-in-out infinite; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f0fdfa; }
+    ::-webkit-scrollbar-thumb { background: #2dd4bf; border-radius: 999px; }
+
+    /* Print Styles for User Guide PDF */
+    @media print {
+      body * { visibility: hidden; }
+      #guide-printable-area, #guide-printable-area * { visibility: visible; }
+      #guide-printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 relative">
+
+  <!-- Decorative Floating Scientific SVG Background -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-40 no-print">
+    <!-- Floating DNA Helix -->
+    <svg class="absolute top-20 left-4 w-20 h-20 text-tealhub-400 animate-float-slow" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M20 8c0 12 24 12 24 24S20 44 20 56" />
+      <path d="M44 8c0 12-24 12-24 24s24 12 24 24" />
+      <line x1="23" y1="16" x2="41" y2="16" />
+      <line x1="21" y1="32" x2="43" y2="32" />
+      <line x1="23" y1="48" x2="41" y2="48" />
+    </svg>
+    <!-- Floating Molecule -->
+    <svg class="absolute top-36 right-8 w-24 h-24 text-coralhub-400 animate-float-reverse" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+      <circle cx="32" cy="32" r="9" fill="#ffedd5" />
+      <circle cx="14" cy="18" r="5" fill="#fef9c3" />
+      <circle cx="50" cy="18" r="5" fill="#ccfbf1" />
+      <circle cx="32" cy="54" r="5" fill="#ede9fe" />
+      <line x1="25" y1="26" x2="18" y2="21" />
+      <line x1="39" y1="26" x2="46" y2="21" />
+      <line x1="32" y1="41" x2="32" y2="49" />
+    </svg>
+    <!-- Floating Cell/Atom -->
+    <svg class="absolute bottom-24 left-10 w-24 h-24 text-sunhub-500 animate-float-reverse" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+      <ellipse cx="32" cy="32" rx="26" ry="11" transform="rotate(30 32 32)" />
+      <ellipse cx="32" cy="32" rx="26" ry="11" transform="rotate(-30 32 32)" />
+      <circle cx="32" cy="32" r="6" fill="#facc15" />
+    </svg>
+    <!-- Floating Flask -->
+    <svg class="absolute bottom-16 right-12 w-20 h-20 text-purple-400 animate-float-slow" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+      <path d="M24 10h16M28 10v14L14 50a4 4 0 0 0 3.6 5.8h28.8A4 4 0 0 0 50 50L36 24V10" fill="#ede9fe" />
+      <path d="M19 42h26" stroke="#14b8a6" />
+      <circle cx="28" cy="48" r="2.5" fill="#f97316" stroke="none" />
+      <circle cx="36" cy="46" r="2" fill="#14b8a6" stroke="none" />
+    </svg>
+  </div>
+
+  <!-- Top Announcement Banner (Editable from Admin Panel) -->
+  <div id="announcement-banner" class="relative z-20 bg-gradient-to-r from-tealhub-600 via-tealhub-500 to-coralhub-500 text-white text-center py-2.5 px-4 text-sm font-semibold shadow-sm no-print">
+    <span id="announcement-text">🎉 Welcome to MK BioInfo Hub! Open-source bioinformatics community by Maaz (MK). Upload your projects, PDFs & run quick BLAST checks!</span>
+  </div>
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Top Navigation Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-6 bg-white/90 backdrop-blur-md rounded-3xl px-5 py-3.5 pop-card no-print">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('feed')">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tealhub-400 to-tealhub-600 flex items-center justify-center text-white font-display font-bold text-xl shadow-md border-2 border-tealhub-100">
+          MK
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-tight">MK BioInfo Hub</h1>
+          <p class="text-xs font-semibold text-tealhub-600 tracking-wide">Open-Source Science by Maaz</p>
+        </div>
+      </div>
+
+      <!-- Auth / Account Action Area -->
+      <div class="flex items-center gap-3">
+        <div id="user-badge" class="hidden items-center gap-2 bg-lavenderhub-100 text-slate-800 px-3 py-1.5 rounded-2xl border border-lavenderhub-200">
+          <img id="user-avatar-nav" src="" alt="User" class="w-7 h-7 rounded-full object-cover border-2 border-white shadow-sm" />
+          <div class="leading-tight hidden sm:block">
+            <div id="user-name-nav" class="text-xs font-bold">Student</div>
+            <div id="user-role-nav" class="text-[10px] font-semibold text-tealhub-600 uppercase">Member</div>
+          </div>
+          <button onclick="openAuthModal()" class="ml-1 text-xs font-bold text-coralhub-600 hover:underline p-1">Account</button>
+        </div>
+        <button id="btn-signin-open" onclick="openAuthModal()" class="pop-btn bg-gradient-to-r from-coralhub-500 to-coralhub-400 text-white font-display font-semibold text-sm px-5 py-2.5 rounded-2xl border-2 border-white flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z"/></svg>
+          Sign In / Join
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero / Founder Profile Section -->
+    <section class="mb-7 rounded-[2rem] bg-gradient-to-r from-white via-tealhub-50 to-lavenderhub-50 p-6 sm:p-8 pop-card relative overflow-hidden no-print">
+      <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+        <!-- Founder Editable Avatar Slot -->
+        <div class="relative group shrink-0">
+          <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-[2rem] bg-gradient-to-br from-tealhub-400 via-sunhub-300 to-coralhub-400 p-1.5 shadow-lg animate-float-slow">
+            <img id="founder-avatar-img" src="" alt="Maaz (MK) Founder" class="w-full h-full object-cover rounded-[1.6rem] bg-white" />
+          </div>
+          <!-- Instant Upload Button for Maaz -->
+          <label for="founder-avatar-input" title="Upload your profile picture" class="absolute -bottom-2 -right-2 bg-white text-tealhub-700 hover:bg-tealhub-500 hover:text-white p-2.5 rounded-2xl shadow-md border-2 border-tealhub-200 cursor-pointer transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
+          </label>
+          <input id="founder-avatar-input" type="file" accept="image/*" class="hidden" onchange="handleFounderAvatarUpload(event)" />
+        </div>
+
+        <!-- Founder Info & Animated Badges -->
+        <div class="text-center md:text-left flex-1">
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
+            <span class="animate-pulse-badge inline-flex items-center gap-1 bg-sunhub-300 text-slate-900 text-xs font-bold px-3 py-1 rounded-full border border-sunhub-500/30">🧬 Founder & Admin</span>
+            <span class="inline-flex items-center gap-1 bg-tealhub-100 text-tealhub-700 text-xs font-bold px-3 py-1 rounded-full">🌍 Open-Source Hub</span>
+            <span class="inline-flex items-center gap-1 bg-coralhub-100 text-coralhub-600 text-xs font-bold px-3 py-1 rounded-full">🚀 Live on GitHub</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mb-2">
+            MK BioInfo Hub <span class="text-tealhub-600">by Maaz</span>
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base max-w-2xl mb-4 leading-relaxed">
+            Welcome to our playful, open-source bioinformatics hub! Share your <strong>Genomics, Proteomics, Python/R, and Machine Learning</strong> projects with images, videos, and PDFs. Run quick sequence BLAST checks or download the complete user guide PDF.
+          </p>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <button onclick="switchTab('upload')" class="pop-btn bg-tealhub-500 hover:bg-tealhub-600 text-white font-display font-semibold text-sm px-5 py-2.5 rounded-2xl">
+              + Upload Project
+            </button>
+            <button onclick="switchTab('blast')" class="pop-btn bg-white text-slate-800 border-2 border-tealhub-200 font-display font-semibold text-sm px-5 py-2.5 rounded-2xl hover:bg-tealhub-50">
+              🔬 Try BLAST Tool
+            </button>
+            <button onclick="switchTab('guide')" class="pop-btn bg-sunhub-300 text-slate-900 font-display font-semibold text-sm px-5 py-2.5 rounded-2xl hover:bg-sunhub-400">
+              📄 User Guide PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-6 no-print">
+      <button onclick="switchTab('feed')" data-tab="feed" class="tab-btn pop-btn px-4 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm flex items-center gap-2 bg-tealhub-500 text-white border-2 border-white">
+        🧬 Feed & Projects
+      </button>
+      <button onclick="switchTab('upload')" data-tab="upload" class="tab-btn pop-btn px-4 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm flex items-center gap-2 bg-white text-slate-700 border-2 border-tealhub-100 hover:bg-tealhub-50">
+        📤 Upload Project
+      </button>
+      <button onclick="switchTab('blast')" data-tab="blast" class="tab-btn pop-btn px-4 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm flex items-center gap-2 bg-white text-slate-700 border-2 border-tealhub-100 hover:bg-tealhub-50">
+        ⚡ BLAST Tool
+      </button>
+      <button onclick="switchTab('guide')" data-tab="guide" class="tab-btn pop-btn px-4 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm flex items-center gap-2 bg-white text-slate-700 border-2 border-tealhub-100 hover:bg-tealhub-50">
+        📘 User Guide (PDF)
+      </button>
+      <button onclick="switchTab('admin')" data-tab="admin" class="tab-btn pop-btn px-4 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm flex items-center gap-2 bg-white text-slate-700 border-2 border-coralhub-200 hover:bg-coralhub-50">
+        🛡️ Admin Panel
+      </button>
+    </nav>
+
+    <!-- ===================== TAB 1: FEED & PROJECTS ===================== -->
+    <main id="tab-feed" class="tab-panel">
+      <!-- Search & Category Filter Bar -->
+      <div class="bg-white/90 rounded-3xl p-4 sm:p-5 pop-card mb-6 flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div class="relative w-full md:w-96">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          <input id="search-input" type="text" oninput="renderProjects()" placeholder="Search projects, tags, authors..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-lavenderhub-50 border-2 border-lavenderhub-200 focus:border-tealhub-400 focus:outline-none text-sm font-medium" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2 justify-center" id="category-filters">
+          <button onclick="setCategory('All')" data-cat="All" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-tealhub-500 text-white shadow-sm">All</button>
+          <button onclick="setCategory('Genomics')" data-cat="Genomics" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-lavenderhub-100 text-slate-700 hover:bg-tealhub-100">Genomics</button>
+          <button onclick="setCategory('Proteomics')" data-cat="Proteomics" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-lavenderhub-100 text-slate-700 hover:bg-tealhub-100">Proteomics</button>
+          <button onclick="setCategory('Python/R')" data-cat="Python/R" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-lavenderhub-100 text-slate-700 hover:bg-tealhub-100">Python/R</button>
+          <button onclick="setCategory('Machine Learning')" data-cat="Machine Learning" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-lavenderhub-100 text-slate-700 hover:bg-tealhub-100">Machine Learning</button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically populated -->
+      </div>
+    </main>
+
+    <!-- ===================== TAB 2: UPLOAD PROJECT ===================== -->
+    <section id="tab-upload" class="tab-panel hidden">
+      <div class="max-w-3xl mx-auto bg-white rounded-[2rem] p-6 sm:p-8 pop-card">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-coralhub-100 text-coralhub-600 flex items-center justify-center text-2xl">📤</div>
+          <div>
+            <h3 class="font-display font-bold text-2xl text-slate-900">Publish a Project</h3>
+            <p class="text-sm text-slate-500">Share your research, code, images, videos, or PDFs with the MK BioInfo Hub community.</p>
+          </div>
+        </div>
+
+        <form id="upload-form" onsubmit="handleProjectSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide">Project Title *</label>
+              <input id="proj-title" required type="text" placeholder="e.g., CRISPR Guide RNA Designer" class="w-full px-4 py-2.5 rounded-2xl bg-lavenderhub-50 border-2 border-lavenderhub-200 focus:border-tealhub-400 focus:outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide">Category *</label>
+              <select id="proj-category" class="w-full px-4 py-2.5 rounded-2xl bg-lavenderhub-50 border-2 border-lavenderhub-200 focus:border-tealhub-400 focus:outline-none text-sm font-medium">
+                <option value="Genomics">Genomics</option>
+                <option value="Proteomics">Proteomics</option>
+                <option value="Python/R">Python/R</option>
+                <option value="Machine Learning">Machine Learning</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide">Description *</label>
+            <textarea id="proj-desc" required rows="3" placeholder="Explain your methodology, tools used, and key findings..." class="w-full px-4 py-2.5 rounded-2xl bg-lavenderhub-50 border-2 border-lavenderhub-200 focus:border-tealhub-400 focus:outline-none text-sm"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide">Tags (comma-separated)</label>
+              <input id="proj-tags" type="text" placeholder="FASTA, BioPython, RNA-seq" class="w-full px-4 py-2.5 rounded-2xl bg-lavenderhub-50 border-2 border-lavenderhub-200 focus:border-tealhub-400 focus:outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide">Author Name</label>
+              <input id="proj-author" type="text" placeholder="Maaz (MK) or your name" class="w-full px-4 py-2.5 rounded-2xl bg-lavenderhub-50 border-2 border-lavenderhub-200 focus:border-tealhub-400 focus:outline-none text-sm" />
+            </div>
+          </div>
+
+          <!-- Multi-Media File Upload (Images, Videos, PDFs) -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide">Upload Media (Image, Video, or PDF)</label>
+            <label for="proj-file" class="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-tealhub-300 rounded-3xl bg-tealhub-50/50 hover:bg-tealhub-50 cursor-pointer transition-colors">
+              <div class="text-3xl mb-1">🖼️ 🎬 📄</div>
+              <p class="text-sm font-bold text-tealhub-700">Click to select an Image, Video, or PDF</p>
+              <p class="text-xs text-slate-500 mt-1">Instant in-page preview supported! (Max ~10MB for smooth browser preview)</p>
+              <input id="proj-file" type="file" accept="image/*,video/*,application/pdf" class="hidden" onchange="handleMediaPreview(event)" />
+            </label>
+            <div id="upload-preview-box" class="hidden mt-4 p-4 rounded-2xl bg-slate-50 border-2 border-slate-200">
+              <div class="flex items-center justify-between mb-2">
+                <span id="upload-preview-name" class="text-xs font-bold text-slate-700 truncate"></span>
+                <button type="button" onclick="clearMediaPreview()" class="text-xs font-bold text-coralhub-600 hover:underline">Remove</button>
+              </div>
+              <div id="upload-preview-content" class="flex justify-center overflow-hidden rounded-xl"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full pop-btn bg-gradient-to-r from-tealhub-500 to-tealhub-600 text-white font-display font-bold text-base py-3 rounded-2xl">
+            🚀 Publish Project to Feed
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: BLAST TOOL ===================== -->
+    <section id="tab-blast" class="tab-panel hidden">
+      <div class="max-w-4xl mx-auto bg-white rounded-[2rem] p-6 sm:p-8 pop-card">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-sunhub-100 text-sunhub-500 flex items-center justify-center text-2xl">⚡</div>
+            <div>
+              <h3 class="font-display font-bold text-2xl text-slate-900">Quick BLAST Similarity Checker</h3>
+              <p class="text-sm text-slate-500">Test DNA/Protein sequences against starter genes (TP53, BRCA1, SARS-CoV-2 Spike) or launch NCBI BLAST.</p>
+            </div>
+          </div>
+          <a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener noreferrer" class="pop-btn bg-coralhub-500 hover:bg-coralhub-600 text-white font-display font-semibold text-sm px-4 py-2 rounded-2xl flex items-center gap-1.5">
+            Launch NCBI BLAST ↗
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1 uppercase">BLAST Program</label>
+            <select id="blast-program" class="w-full px-4 py-2.5 rounded-2xl bg-lavenderhub-50 border-2 border-lavenderhub-200 font-semibold text-sm">
+              <option value="blastn">blastn (Nucleotide → Nucleotide)</option>
+              <option value="blastp">blastp (Protein → Protein)</option>
+              <option value="blastx">blastx (Translated DNA → Protein)</option>
+            </select>
+          </div>
+          <div class="md:col-span-2 flex items-end gap-2 flex-wrap">
+            <button onclick="loadSampleSeq('TP53')" class="text-xs font-bold bg-tealhub-100 text-tealhub-700 px-3 py-2 rounded-xl hover:bg-tealhub-200">Load TP53 Sample</button>
+            <button onclick="loadSampleSeq('BRCA1')" class="text-xs font-bold bg-coralhub-100 text-coralhub-600 px-3 py-2 rounded-xl hover:bg-coralhub-200">Load BRCA1 Sample</button>
+            <button onclick="loadSampleSeq('SPIKE')" class="text-xs font-bold bg-sunhub-100 text-slate-800 px-3 py-2 rounded-xl hover:bg-sunhub-300">Load Spike Protein</button>
+          </div>
+        </div>
+
+        <textarea id="blast-seq-input" rows="5" placeholder=">Paste your FASTA sequence here (e.g., ATGGAGGAGCCGCAGTCAGATCCT...)" class="w-full font-mono text-sm p-4 rounded-2xl bg-slate-900 text-teal-300 border-2 border-slate-700 focus:border-tealhub-400 focus:outline-none mb-4"></textarea>
+
+        <div class="flex flex-wrap gap-3 mb-6">
+          <button onclick="runClientBlast()" class="pop-btn bg-tealhub-500 hover:bg-tealhub-600 text-white font-display font-bold px-6 py-2.5 rounded-2xl">
+            🔬 Run Similarity Check
+          </button>
+          <button onclick="document.getElementById('blast-seq-input').value=''; document.getElementById('blast-results').classList.add('hidden');" class="pop-btn bg-slate-100 text-slate-700 font-display font-semibold px-5 py-2.5 rounded-2xl">
+            Clear
+          </button>
+        </div>
+
+        <!-- BLAST Results Area -->
+        <div id="blast-results" class="hidden space-y-3">
+          <h4 class="font-display font-bold text-lg text-slate-800">Alignment Results (Client-Side Demo)</h4>
+          <div id="blast-stats" class="text-xs font-semibold text-tealhub-700 bg-tealhub-50 p-3 rounded-xl border border-tealhub-200"></div>
+          <div id="blast-hits" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: USER GUIDE (PDF) ===================== -->
+    <section id="tab-guide" class="tab-panel hidden">
+      <div id="guide-printable-area" class="max-w-4xl mx-auto bg-white rounded-[2rem] p-6 sm:p-10 pop-card">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-lavenderhub-100 pb-5 mb-6">
+          <div>
+            <h3 class="font-display font-bold text-3xl text-slate-900">MK BioInfo Hub — User Guide</h3>
+            <p class="text-sm text-tealhub-600 font-semibold mt-1">Official Open-Source Documentation by Maaz (MK)</p>
+          </div>
+          <button onclick="window.print()" class="no-print pop-btn bg-coralhub-500 hover:bg-coralhub-600 text-white font-display font-bold px-5 py-2.5 rounded-2xl flex items-center gap-2">
+            🖨️ Download / Print as PDF
+          </button>
+        </div>
+
+        <div class="space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed">
+          <div class="p-4 rounded-2xl bg-tealhub-50 border-l-4 border-tealhub-500">
+            <h4 class="font-display font-bold text-lg text-slate-900 mb-1">1. Creating a Free Student Account</h4>
+            <p>Click the <strong>"Sign In / Join"</strong> button in the top-right corner. You can sign in using Google Sign-In (when Firebase is connected) or create a local profile session to post projects, save favorites, and display your name on submissions.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-coralhub-100/60 border-l-4 border-coralhub-500">
+            <h4 class="font-display font-bold text-lg text-slate-900 mb-1">2. Uploading Projects (Images, Videos & PDFs)</h4>
+            <p>Go to the <strong>Upload Project</strong> tab. Enter a clear title, select a category (Genomics, Proteomics, Python/R, or Machine Learning), add a short description and tags, and attach any <strong>image, video, or PDF</strong>. You will see a live preview immediately before clicking <em>Publish Project to Feed</em>.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sunhub-100/70 border-l-4 border-sunhub-500">
+            <h4 class="font-display font-bold text-lg text-slate-900 mb-1">3. Using the Interactive BLAST Tool</h4>
+            <p>Open the <strong>BLAST Tool</strong> tab. Choose <code>blastn</code>, <code>blastp</code>, or <code>blastx</code>, paste your FASTA sequence (or click a sample gene button like TP53, BRCA1, or Spike), and click <strong>Run Similarity Check</strong>. For full database searches, click <strong>Launch NCBI BLAST ↗</strong>.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-lavenderhub-100 border-l-4 border-purple-500">
+            <h4 class="font-display font-bold text-lg text-slate-900 mb-1">4. Owner / Admin Controls (For Maaz)</h4>
+            <p>Only the founder (Maaz) controls the hub. In the <strong>Admin Panel</strong> tab, you can pin important projects, approve or delete posts, update the top announcement banner, and upload your personal founder profile picture.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <h4 class="font-display font-bold text-lg text-slate-900 mb-1">5. Publishing on GitHub Pages & Google Search Console</h4>
+            <ol class="list-decimal pl-5 space-y-1">
+              <li>Create a public repository on <strong>GitHub</strong> named <code>mk-bioinfo-hub</code>.</li>
+              <li>Upload this single <code>index.html</code> file to the repository.</li>
+              <li>Go to <strong>Settings → Pages</strong>, select branch <code>main</code>, and click Save.</li>
+              <li>Submit your live GitHub Pages URL to <strong>Google Search Console</strong> so Google indexes your site.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 5: ADMIN PANEL ===================== -->
+    <section id="tab-admin" class="tab-panel hidden">
+      <div class="max-w-5xl mx-auto bg-white rounded-[2rem] p-6 sm:p-8 pop-card">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-lavenderhub-100 text-purple-600 flex items-center justify-center text-2xl">🛡️</div>
+            <div>
+              <h3 class="font-display font-bold text-2xl text-slate-900">Founder Admin Control Panel</h3>
+              <p class="text-sm text-slate-500">Owner controls exclusively for <strong>Maaz (MK)</strong> — manage posts, banners & founder profile.</p>
+            </div>
+          </div>
+          <span class="bg-tealhub-100 text-tealhub-700 text-xs font-bold px-3.5 py-1.5 rounded-full">Admin Status: Active</span>
+        </div>
+
+        <!-- Banner Editor & Founder Avatar Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="p-5 rounded-3xl bg-tealhub-50 border-2 border-tealhub-100">
+            <label class="block text-xs font-bold text-tealhub-800 uppercase mb-2">Edit Top Announcement Banner</label>
+            <input id="admin-banner-input" type="text" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-tealhub-200 text-sm mb-3 focus:outline-none focus:border-tealhub-500" />
+            <button onclick="updateAnnouncementBanner()" class="pop-btn bg-tealhub-500 text-white font-display font-semibold text-sm px-4 py-2 rounded-xl">
+              Save Banner
+            </button>
+          </div>
+
+          <div class="p-5 rounded-3xl bg-coralhub-100/60 border-2 border-coralhub-200 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold text-coralhub-600 uppercase mb-1">Founder Profile Picture</p>
+              <p class="text-xs text-slate-600 mb-3">Update Maaz's avatar shown in the Hero section.</p>
+              <label for="founder-avatar-input" class="inline-block cursor-pointer pop-btn bg-coralhub-500 text-white font-display font-semibold text-xs px-4 py-2 rounded-xl">
+                Upload New Photo
+              </label>
+            </div>
+            <img id="admin-avatar-preview" src="" alt="Preview" class="w-20 h-20 rounded-2xl object-cover border-2 border-white shadow-md bg-white" />
+          </div>
+        </div>
+
+        <!-- Post Moderation Table -->
+        <h4 class="font-display font-bold text-lg text-slate-800 mb-3">Manage Community Posts</h4>
+        <div class="overflow-x-auto rounded-2xl border-2 border-lavenderhub-100">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-lavenderhub-50 text-slate-700 font-display">
+              <tr>
+                <th class="p-3.5">Title</th>
+                <th class="p-3.5">Category</th>
+                <th class="p-3.5">Author</th>
+                <th class="p-3.5">Status</th>
+                <th class="p-3.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-posts-tbody" class="divide-y divide-lavenderhub-100">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-12 text-center text-xs text-slate-500 font-medium pb-6 no-print">
+      <p>© 2026 <strong>MK BioInfo Hub</strong> — Founded by <strong>Maaz (MK)</strong>. Open-Source Bioinformatics for Everyone 🧬</p>
+    </footer>
+  </div>
+
+  <!-- Auth / Account Modal -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 pop-card relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+      <div class="text-center mb-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-tealhub-400 to-coralhub-400 text-white font-display font-bold text-2xl flex items-center justify-center mb-3 shadow-md">
+          MK
+        </div>
+        <h3 class="font-display font-bold text-2xl text-slate-900">Student Account</h3>
+        <p class="text-xs text-slate-500 mt-1">Join MK BioInfo Hub to publish projects & save posts.</p>
+      </div>
+
+      <div id="auth-logged-out-view" class="space-y-3">
+        <button onclick="handleGoogleSignIn()" class="w-full pop-btn bg-white border-2 border-slate-200 hover:bg-slate-50 text-slate-800 font-display font-semibold py-3 rounded-2xl flex items-center justify-center gap-2">
+          <span>🔵</span> Continue with Google
+        </button>
+        <div class="text-center text-xs text-slate-400 font-bold">OR QUICK STUDENT JOIN</div>
+        <input id="quick-name-input" type="text" placeholder="Enter your name (e.g., Maaz)" class="w-full px-4 py-2.5 rounded-2xl bg-lavenderhub-50 border-2 border-lavenderhub-200 text-sm focus:outline-none focus:border-tealhub-400" />
+        <button onclick="handleQuickSignIn()" class="w-full pop-btn bg-tealhub-500 hover:bg-tealhub-600 text-white font-display font-bold py-3 rounded-2xl">
+          Enter as Student / Admin
+        </button>
+      </div>
+
+      <div id="auth-logged-in-view" class="hidden text-center space-y-4">
+        <p class="text-sm text-slate-700">Signed in as <strong id="modal-user-name">User</strong></p>
+        <p class="text-xs text-tealhub-600 font-semibold break-all" id="modal-user-id"></p>
+        <button onclick="handleSignOut()" class="w-full pop-btn bg-coralhub-500 text-white font-display font-bold py-2.5 rounded-2xl">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Module (Auth & Firestore Ready) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    window.firebaseReady = false;
+    try {
+      if (typeof __firebase_config !== 'undefined') {
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'mk-bioinfo-hub';
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        window.fbAuth = auth;
+        window.fbDb = db;
+        window.fbAppId = appId;
+        window.GoogleAuthProvider = GoogleAuthProvider;
+        window.signInWithPopup = signInWithPopup;
+        window.signOutFb = signOut;
+        window.firebaseReady = true;
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          if (user && !user.isAnonymous) {
+            window.setAppUser({
+              name: user.displayName || 'BioInfo Student',
+              uid: user.uid,
+              avatar: user.photoURL || DEFAULT_FOUNDER_SVG,
+              isAdmin: (user.displayName || '').toLowerCase().includes('maaz')
+            });
+          }
+        });
+      }
+    } catch (err) {
+      console.log('Running in standalone open-source mode:', err.message);
+    }
+  </script>
+
+  <!-- Main Application Logic -->
+  <script>
+    // Stylish Illustrated Scientist Avatar SVG Data URI (Default for Maaz)
+    const DEFAULT_FOUNDER_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <rect width="200" height="200" fill="#ccfbf1"/>
+        <circle cx="100" cy="100" r="85" fill="#f0fdfa"/>
+        <path d="M40 190c8-45 30-62 60-62s52 17 60 62" fill="#ffffff" stroke="#0d9488" stroke-width="5"/>
+        <path d="M78 130l22 36 22-36" fill="#f97316"/>
+        <rect x="86" y="106" width="28" height="26" rx="12" fill="#f5c6a5"/>
+        <circle cx="100" cy="82" r="36" fill="#f5c6a5"/>
+        <path d="M64 78c0-26 16-42 36-42s36 16 36 42c-12-12-26-16-36-16s-24 4-36 16z" fill="#1e293b"/>
+        <circle cx="86" cy="86" r="11" fill="none" stroke="#0f766e" stroke-width="4"/>
+        <circle cx="114" cy="86" r="11" fill="none" stroke="#0f766e" stroke-width="4"/>
+        <line x1="97" y1="86" x2="103" y2="86" stroke="#0f766e" stroke-width="4"/>
+        <circle cx="86" cy="86" r="3" fill="#0f172a"/>
+        <circle cx="114" cy="86" r="3" fill="#0f172a"/>
+        <path d="M88 103c6 6 18 6 24 0" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    // Initial State
+    let currentCategory = 'All';
+    let currentUser = { name: 'Maaz (MK)', uid: 'founder-mk-admin', avatar: DEFAULT_FOUNDER_SVG, isAdmin: true };
+    let pendingMedia = null; // { type: 'image'|'video'|'pdf', url, name }
+
+    // Realistic Starter Bioinformatics Projects
+    let projects = [
+      {
+        id: 'p1',
+        title: 'TP53 Mutation Explorer in Python',
+        category: 'Genomics',
+        author: 'Maaz (MK)',
+        date: 'Dec 2026',
+        description: 'Interactive Python pipeline using BioPython to parse FASTA sequences, identify SNPs in the TP53 tumor suppressor gene, and visualize mutation hotspots.',
+        tags: ['Python', 'BioPython', 'TP53', 'FASTA'],
+        pinned: true,
+        approved: true,
+        likes: 42,
+        media: { type: 'svg', label: 'DNA Sequence Visualization' }
+      },
+      {
+        id: 'p2',
+        title: 'Protein Structure Folding Notebook',
+        category: 'Proteomics',
+        author: 'Ayesha K.',
+        date: 'Dec 2026',
+        description: 'Step-by-step guide comparing AlphaFold predicted structures against PDB crystal structures with RMSD scoring charts.',
+        tags: ['Proteomics', 'AlphaFold', 'PDB'],
+        pinned: false,
+        approved: true,
+        likes: 28,
+        media: null
+      },
+      {
+        id: 'p3',
+        title: 'RNA-Seq Differential Expression in R',
+        category: 'Python/R',
+        author: 'Bilal Ahmad',
+        date: 'Nov 2026',
+        description: 'Complete DESeq2 workflow with volcano plots, heatmaps, and gene ontology enrichment ready for beginner students.',
+        tags: ['R', 'DESeq2', 'RNA-Seq'],
+        pinned: false,
+        approved: true,
+        likes: 35,
+        media: null
+      },
+      {
+        id: 'p4',
+        title: 'Predicting Antibiotic Resistance with ML',
+        category: 'Machine Learning',
+        author: 'Maaz (MK)',
+        date: 'Nov 2026',
+        description: 'Random Forest classifier trained on bacterial k-mer counts to predict resistance phenotypes with 92% accuracy.',
+        tags: ['Scikit-Learn', 'k-mers', 'AMR'],
+        pinned: false,
+        approved: true,
+        likes: 51,
+        media: null
+      }
+    ];
+
+    // Sample Sequences for BLAST Demo
+    const SAMPLE_GENES = {
+      TP53: {
+        name: 'Homo sapiens TP53 (Tumor protein p53)',
+        acc: 'NM_000546.6',
+        seq: 'ATGGAGGAGCCGCAGTCAGATCCTAGCGTCGAGCCCCCTCTGAGTCAGGAAACATTTTCAGACCTATGGAAACTACTTCCTGAAAACAACGTTCTGTCCCCCTTGCCGTCCCAAGCAATGGATGATTTGATGCTGTCCCCGGACGATATTGAACAATGGTTCACTGAAGACCCAGGTCCAGATGAAGCTCCCAGAATGCCAGAGGCTGCTCCCCGC'
+      },
+      BRCA1: {
+        name: 'Homo sapiens BRCA1 (DNA repair associated)',
+        acc: 'NM_007294.4',
+        seq: 'ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAAATCTTAGAGTGTCCCATCTGTCTGGAGTTGATCAAGGAACCTGTCTCCACAAAGTGTGACCACATATTTTGCAAATTTTGCATGCTGAAACTTCTCAACCAGAAGAAAGGGCCTTCACAGTGTCCTTTATGTAAGAATGATATAACCAAAAGG'
+      },
+      SPIKE: {
+        name: 'SARS-CoV-2 Spike Glycoprotein (Fragment)',
+        acc: 'YP_009724390.1',
+        seq: 'MFVFLVLLPLVSSQCVNLTTRTQLPPAYTNSFTRGVYYPDKVFRSSVLHSTQDLFLPFFSNVTWFHAIHVSGTNGTKRFDNPVLPFNDGVYFASTEKSNIIRGWIFGTTLDSKTQSLLIVNNATNVVIKVCEFQFCNDPFLGVYYHKNNKSWMESEFRVYSSANNCTFEYVSQPFLMDLEGKQGNFKNLREFVFKNIDGYFKIYSKHTPINLVRDLP'
+      }
+    };
+
+    // Initialize UI on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('founder-avatar-img').src = DEFAULT_FOUNDER_SVG;
+      document.getElementById('admin-avatar-preview').src = DEFAULT_FOUNDER_SVG;
+      document.getElementById('admin-banner-input').value = document.getElementById('announcement-text').textContent;
+      renderProjects();
+      renderAdminTable();
+      updateAuthUI();
+    });
+
+    // Toast Helper (Never use alert())
+    function showToast(msg, type = 'teal') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        teal: 'bg-tealhub-600 text-white',
+        coral: 'bg-coralhub-500 text-white',
+        yellow: 'bg-sunhub-300 text-slate-900'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-2xl shadow-lg font-semibold text-sm flex items-center gap-2 ${colors[type] || colors.teal}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3200);
+    }
+
+    // Tab Navigation
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'tab-btn pop-btn px-4 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm flex items-center gap-2 bg-tealhub-500 text-white border-2 border-white';
+        } else {
+          btn.className = 'tab-btn pop-btn px-4 sm:px-5 py-2.5 rounded-2xl font-display font-semibold text-sm flex items-center gap-2 bg-white text-slate-700 border-2 border-tealhub-100 hover:bg-tealhub-50';
+        }
+      });
+    }
+
+    // Founder Avatar Upload
+    function handleFounderAvatarUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        document.getElementById('founder-avatar-img').src = dataUrl;
+        document.getElementById('admin-avatar-preview').src = dataUrl;
+        showToast('Founder profile picture updated! 📸', 'teal');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Category Filter
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-chip').forEach(chip => {
+        if (chip.dataset.cat === cat) {
+          chip.className = 'cat-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-tealhub-500 text-white shadow-sm';
+        } else {
+          chip.className = 'cat-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-lavenderhub-100 text-slate-700 hover:bg-tealhub-100';
+        }
+      });
+      renderProjects();
+    }
+
+    // Render Projects Grid
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const query = (document.getElementById('search-input').value || '').toLowerCase();
+
+      const filtered = projects
+        .filter(p => p.approved)
+        .filter(p => currentCategory === 'All' || p.category === currentCategory)
+        .filter(p =>
+          p.title.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query) ||
+          p.author.toLowerCase().includes(query) ||
+          p.tags.some(t => t.toLowerCase().includes(query))
+        )
+        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white/80 rounded-3xl pop-card">
+          <div class="text-4xl mb-2">🔍</div>
+          <p class="font-display font-bold text-slate-700">No projects found</p>
+          <p class="text-xs text-slate-500 mt-1">Try another search term or upload a new project!</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        let mediaHTML = '';
+        if (p.media?.type === 'image') {
+          mediaHTML = `<img src="${p.media.url}" alt="${p.title}" class="w-full h-44 object-cover rounded-2xl mb-4 border border-slate-100" />`;
+        } else if (p.media?.type === 'video') {
+          mediaHTML = `<video src="${p.media.url}" controls class="w-full h-44 object-cover rounded-2xl mb-4 bg-black"></video>`;
+        } else if (p.media?.type === 'pdf') {
+          mediaHTML = `<div class="w-full h-24 rounded-2xl mb-4 bg-coralhub-100/70 border-2 border-coralhub-200 flex items-center justify-between px-4">
+            <div class="flex items-center gap-2"><span class="text-2xl">📄</span><span class="text-xs font-bold text-coralhub-600 truncate max-w-[140px]">${p.media.name || 'Document.pdf'}</span></div>
+            <a href="${p.media.url}" target="_blank" class="text-xs font-bold bg-white px-3 py-1.5 rounded-xl text-slate-800 shadow-sm hover:bg-coralhub-50">View PDF</a>
+          </div>`;
+        } else if (p.media?.type === 'svg') {
+          mediaHTML = `<div class="w-full h-28 rounded-2xl mb-4 bg-gradient-to-r from-tealhub-100 to-lavenderhub-100 flex items-center justify-center text-tealhub-700 font-mono text-xs font-bold tracking-widest border border-tealhub-200">
+            🧬 ATGC-GCTA-TTAG-CCGA
+          </div>`;
+        }
+
+        const catColors = {
+          'Genomics': 'bg-tealhub-100 text-tealhub-700',
+          'Proteomics': 'bg-coralhub-100 text-coralhub-600',
+          'Python/R': 'bg-sunhub-100 text-slate-800',
+          'Machine Learning': 'bg-lavenderhub-100 text-purple-700'
+        };
+
+        return `<article class="bg-white rounded-[1.8rem] p-5 pop-card flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full ${catColors[p.category] || 'bg-slate-100'}">${p.category}</span>
+            ${p.pinned ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sunhub-300 text-slate-900">📌 Pinned</span>` : `<span class="text-[11px] text-slate-400 font-semibold">${p.date}</span>`}
+          </div>
+          ${mediaHTML}
+          <h3 class="font-display font-bold text-lg text-slate-900 leading-snug mb-2">${p.title}</h3>
+          <p class="text-sm text-slate-600 mb-4 flex-1">${p.description}</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            ${p.tags.map(t => `<span class="text-[10px] font-bold bg-lavenderhub-50 text-slate-600 px-2.5 py-1 rounded-lg border border-lavenderhub-200">#${t}</span>`).join('')}
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+            <span class="text-xs font-bold text-slate-700">By ${p.author}</span>
+            <button onclick="likeProject('${p.id}')" class="text-xs font-bold bg-coralhub-50 hover:bg-coralhub-100 text-coralhub-600 px-3 py-1.5 rounded-xl transition-colors">
+              ❤️ ${p.likes}
+            </button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function likeProject(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+      p.likes += 1;
+      renderProjects();
+      showToast('Thanks for appreciating this project! ❤️', 'coral');
+    }
+
+    // Upload Media Preview
+    function handleMediaPreview(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const box = document.getElementById('upload-preview-box');
+      const nameEl = document.getElementById('upload-preview-name');
+      const contentEl = document.getElementById('upload-preview-content');
+
+      const url = URL.createObjectURL(file);
+      nameEl.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+      box.classList.remove('hidden');
+
+      if (file.type.startsWith('image/')) {
+        pendingMedia = { type: 'image', url, name: file.name };
+        contentEl.innerHTML = `<img src="${url}" class="max-h-56 rounded-xl object-contain" />`;
+      } else if (file.type.startsWith('video/')) {
+        pendingMedia = { type: 'video', url, name: file.name };
+        contentEl.innerHTML = `<video src="${url}" controls class="max-h-56 rounded-xl w-full bg-black"></video>`;
+      } else if (file.type === 'application/pdf') {
+        pendingMedia = { type: 'pdf', url, name: file.name };
+        contentEl.innerHTML = `<embed src="${url}" type="application/pdf" class="w-full h-56 rounded-xl border" />`;
+      }
+    }
+
+    function clearMediaPreview() {
+      pendingMedia = null;
+      document.getElementById('proj-file').value = '';
+      document.getElementById('upload-preview-box').classList.add('hidden');
+      document.getElementById('upload-preview-content').innerHTML = '';
+    }
+
+    // Submit New Project
+    function handleProjectSubmit(event) {
+      event.preventDefault();
+      const title = document.getElementById('proj-title').value.trim();
+      const category = document.getElementById('proj-category').value;
+      const description = document.getElementById('proj-desc').value.trim();
+      const tagsRaw = document.getElementById('proj-tags').value.trim();
+      const author = document.getElementById('proj-author').value.trim() || currentUser.name;
+
+      const newProj = {
+        id: 'p-' + Date.now(),
+        title,
+        category,
+        author,
+        date: 'Just now',
+        description,
+        tags: tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [category],
+        pinned: false,
+        approved: true,
+        likes: 1,
+        media: pendingMedia
+      };
+
+      projects.unshift(newProj);
+      document.getElementById('upload-form').reset();
+      clearMediaPreview();
+      renderProjects();
+      renderAdminTable();
+      switchTab('feed');
+      showToast('Project published to MK BioInfo Hub! 🚀', 'teal');
+    }
+
+    // BLAST Tool Logic
+    function loadSampleSeq(key) {
+      const sample = SAMPLE_GENES[key];
+      if (!sample) return;
+      document.getElementById('blast-seq-input').value = `>${sample.acc} ${sample.name}\n${sample.seq}`;
+      document.getElementById('blast-program').value = key === 'SPIKE' ? 'blastp' : 'blastn';
+      showToast(`Loaded ${key} sample sequence!`, 'yellow');
+    }
+
+    function runClientBlast() {
+      const raw = document.getElementById('blast-seq-input').value.trim();
+      if (!raw) {
+        showToast('Please paste a DNA or protein sequence first!', 'coral');
+        return;
+      }
+      const clean = raw.replace(/^>.*$/gm, '').replace(/\s+/g, '').toUpperCase();
+      const prog = document.getElementById('blast-program').value;
+
+      const statsEl = document.getElementById('blast-stats');
+      const hitsEl = document.getElementById('blast-hits');
+      document.getElementById('blast-results').classList.remove('hidden');
+
+      const gcCount = (clean.match(/[GC]/g) || []).length;
+      const gcPct = clean.length ? ((gcCount / clean.length) * 100).toFixed(1) : '0.0';
+      statsEl.textContent = `Program: ${prog} | Query Length: ${clean.length} residues | GC/G+C-like Ratio: ${gcPct}%`;
+
+      // Simple k-mer similarity check against starter genes
+      const hits = Object.entries(SAMPLE_GENES).map(([key, ref]) => {
+        let matches = 0;
+        const k = 4;
+        const total = Math.max(1, Math.min(clean.length, ref.seq.length) - k + 1);
+        for (let i = 0; i < total; i++) {
+          const kmer = clean.slice(i, i + k);
+          if (kmer.length === k && ref.seq.includes(kmer)) matches++;
+        }
+        const identity = Math.min(100, Math.round((matches / total) * 100));
+        return { key, ...ref, identity };
+      }).sort((a, b) => b.identity - a.identity);
+
+      hitsEl.innerHTML = hits.map(h => `
+        <div class="p-4 rounded-2xl bg-lavenderhub-50 border border-lavenderhub-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="font-display font-bold text-slate-900">${h.name}</div>
+            <div class="text-xs font-mono text-slate-500">Accession: ${h.acc}</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-32 bg-slate-200 h-2.5 rounded-full overflow-hidden">
+              <div class="h-full bg-tealhub-500 rounded-full" style="width:${h.identity}%"></div>
+            </div>
+            <span class="font-display font-bold text-sm text-tealhub-700 w-12 text-right">${h.identity}%</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Admin Controls
+    function updateAnnouncementBanner() {
+      const text = document.getElementById('admin-banner-input').value.trim();
+      if (!text) return;
+      document.getElementById('announcement-text').textContent = text;
+      showToast('Announcement banner updated! 📢', 'teal');
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('admin-posts-tbody');
+      tbody.innerHTML = projects.map(p => `
+        <tr class="hover:bg-lavenderhub-50/60">
+          <td class="p-3.5 font-bold text-slate-800">${p.title}</td>
+          <td class="p-3.5 text-xs font-semibold text-slate-600">${p.category}</td>
+          <td class="p-3.5 text-xs text-slate-600">${p.author}</td>
+          <td class="p-3.5">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${p.approved ? 'bg-tealhub-100 text-tealhub-700' : 'bg-sunhub-100 text-slate-800'}">
+              ${p.approved ? 'Live' : 'Hidden'}
+            </span>
+          </td>
+          <td class="p-3.5 text-right space-x-1 whitespace-nowrap">
+            <button onclick="togglePin('${p.id}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sunhub-100 hover:bg-sunhub-300 text-slate-800">${p.pinned ? 'Unpin' : 'Pin'}</button>
+            <button onclick="toggleApprove('${p.id}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-tealhub-100 hover:bg-tealhub-200 text-tealhub-800">${p.approved ? 'Hide' : 'Approve'}</button>
+            <button onclick="deletePost('${p.id}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-coralhub-100 hover:bg-coralhub-200 text-coralhub-600">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function togglePin(id) {
+      const p = projects.find(x => x.id === id);
+      if (p) p.pinned = !p.pinned;
+      renderProjects();
+      renderAdminTable();
+      showToast('Post pin status updated!', 'yellow');
+    }
+
+    function toggleApprove(id) {
+      const p = projects.find(x => x.id === id);
+      if (p) p.approved = !p.approved;
+      renderProjects();
+      renderAdminTable();
+      showToast('Post visibility updated!', 'teal');
+    }
+
+    function deletePost(id) {
+      projects = projects.filter(x => x.id !== id);
+      renderProjects();
+      renderAdminTable();
+      showToast('Post removed.', 'coral');
+    }
+
+    // Auth Modal & User State
+    window.setAppUser = function(user) {
+      currentUser = user;
+      updateAuthUI();
+    };
+
+    function updateAuthUI() {
+      const badge = document.getElementById('user-badge');
+      const btn = document.getElementById('btn-signin-open');
+      if (currentUser) {
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        btn.classList.add('hidden');
+        document.getElementById('user-avatar-nav').src = currentUser.avatar || DEFAULT_FOUNDER_SVG;
+        document.getElementById('user-name-nav').textContent = currentUser.name;
+        document.getElementById('user-role-nav').textContent = currentUser.isAdmin ? 'Admin (Founder)' : 'Student';
+        document.getElementById('modal-user-name').textContent = currentUser.name;
+        document.getElementById('modal-user-id').textContent = `ID: ${currentUser.uid}`;
+        document.getElementById('auth-logged-out-view').classList.add('hidden');
+        document.getElementById('auth-logged-in-view').classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        btn.classList.remove('hidden');
+        document.getElementById('auth-logged-out-view').classList.remove('hidden');
+        document.getElementById('auth-logged-in-view').classList.add('hidden');
+      }
+    }
+
+    function openAuthModal() {
+      document.getElementById('auth-modal').classList.remove('hidden');
+      document.getElementById('auth-modal').classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('flex');
+    }
+
+    async function handleGoogleSignIn() {
+      if (window.firebaseReady && window.fbAuth && window.GoogleAuthProvider) {
+        try {
+          const provider = new window.GoogleAuthProvider();
+          const res = await window.signInWithPopup(window.fbAuth, provider);
+          const u = res.user;
+          setAppUser({
+            name: u.displayName || 'Google Student',
+            uid: u.uid,
+            avatar: u.photoURL || DEFAULT_FOUNDER_SVG,
+            isAdmin: (u.displayName || '').toLowerCase().includes('maaz')
+          });
+          closeAuthModal();
+          showToast('Signed in with Google! 🎉', 'teal');
+        } catch (err) {
+          showToast('Google Sign-In unavailable here; use Quick Join below.', 'yellow');
+        }
+      } else {
+        showToast('Connect Firebase for live Google Sign-In, or use Quick Join!', 'yellow');
+      }
+    }
+
+    function handleQuickSignIn() {
+      const name = document.getElementById('quick-name-input').value.trim() || 'BioInfo Student';
+      setAppUser({
+        name,
+        uid: 'student-' + Math.random().toString(36).slice(2, 8),
+        avatar: DEFAULT_FOUNDER_SVG,
+        isAdmin: name.toLowerCase().includes('maaz') || name.toLowerCase().includes('mk')
+      });
+      closeAuthModal();
+      showToast(`Welcome, ${name}!`, 'teal');
+    }
+
+    function handleSignOut() {
+      if (window.firebaseReady && window.signOutFb) {
+        window.signOutFb(window.fbAuth).catch(() => {});
+      }
+      currentUser = null;
+      updateAuthUI();
+      closeAuthModal();
+      showToast('Signed out successfully.', 'coral');
+    }
+  </script>
+</body>
+</html>
